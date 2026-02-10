@@ -1,15 +1,18 @@
 import gradio as gr
 
-def echo(text):
-    return f"You typed: {text}"
+# Load documentation
+with open("docs.txt", "r", encoding="utf-8") as f:
+    docs = f.read()
+
+def show_docs():
+    return docs
 
 with gr.Blocks() as demo:
-    gr.Markdown("## ✅ LLMRestrict – Step 2 Running")
+    gr.Markdown("## 📘 LLMRestrict – Step 3 Docs Loaded")
 
-    inp = gr.Textbox(label="Input")
-    out = gr.Textbox(label="Output")
+    btn = gr.Button("Show documentation")
+    out = gr.Textbox(lines=10, label="Documentation")
 
-    btn = gr.Button("Submit")
-    btn.click(echo, inp, out)
+    btn.click(show_docs, outputs=out)
 
 demo.launch()

@@ -1,0 +1,5 @@
+Scikit-learn is a Python machine learning library.
+
+RandomForestClassifier is an ensemble method for classification using multiple decision trees.
+
+GridSearchCV performs exhaustive search over specified parameter values for an estimator.
