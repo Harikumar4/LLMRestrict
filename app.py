@@ -3,7 +3,7 @@ import numpy as np
 import faiss
 import torch
 from sentence_transformers import SentenceTransformer
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 REFUSAL = "I don't know based on the documentation."
 DOC_FILE = "docs.txt"
@@ -34,8 +34,14 @@ index.add(embeddings)
 
 model_name = "microsoft/phi-3-mini-4k-instruct"
 tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
+config = AutoConfig.from_pretrained(model_name, trust_remote_code=True)
+rope = getattr(config, "rope_scaling", None)
+if rope is not None and (not isinstance(rope, dict) or "type" not in rope):
+    factor = rope.get("factor", 1.0) if isinstance(rope, dict) else getattr(rope, "factor", 1.0)
+    config.rope_scaling = {"type": "linear", "factor": factor}
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
+    config=config,
     torch_dtype=torch.float32,
     device_map="cpu",
     trust_remote_code=True,
