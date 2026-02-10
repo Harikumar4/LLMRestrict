@@ -39,6 +39,7 @@ model = AutoModelForCausalLM.from_pretrained(
     torch_dtype=torch.float32,
     device_map="cpu",
     trust_remote_code=True,
+    attn_implementation="eager",
 )
 model.eval()
 
