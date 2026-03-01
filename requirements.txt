@@ -1,7 +1,6 @@
-gradio
 sentence-transformers
 faiss-cpu
-transformers
-torch
 numpy
-accelerate
+groq
+python-dotenv
+crawl4ai

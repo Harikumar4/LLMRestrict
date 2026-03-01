@@ -1,12 +1,3 @@
----
-title: LLMRestrict
-emoji: 🏆
-colorFrom: blue
-colorTo: pink
-sdk: gradio
-sdk_version: 6.5.1
-app_file: app.py
-pinned: false
----
+# LLMRestrict
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+Use pip install -r requirements.txt and then python app.py for now
